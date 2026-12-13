@@ -11,3 +11,7 @@
 - [ПР8. React-клиент для HTTP API](practice-08/README.md)
 - [ПР9. Чтение данных через Express](practice-09/README.md)
 - [ПР10. Запись данных через Express](practice-10/README.md)
+- [ПР11. Схема PostgreSQL и запросы](practice-11/README.md)
+- [ПР12. Express API с PostgreSQL](practice-12/README.md)
+- [ПР13. Тестирование и качество API](practice-13/README.md)
+- [ПР14. Выпуск API задач](practice-14/README.md)
