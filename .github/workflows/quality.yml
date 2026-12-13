@@ -39,3 +39,18 @@ jobs:
       - run: npm ci
       - run: npm run release:check
       - run: docker build --tag tip-pr14:${{ github.sha }} .
+      - name: Smoke-test the production image
+        run: |
+          docker run --detach --rm --name tip-api --network host \
+            -e DATABASE_URL -e API_HOST=127.0.0.1 \
+            "tip-pr14:${{ github.sha }}"
+          trap 'docker stop tip-api >/dev/null 2>&1 || true' EXIT
+          for attempt in {1..15}; do
+            if curl --silent --fail http://127.0.0.1:5505/health/ready >/dev/null; then
+              npm run smoke
+              exit
+            fi
+            sleep 1
+          done
+          docker logs tip-api
+          exit 1

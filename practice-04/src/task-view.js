@@ -27,7 +27,7 @@ export function createTaskElement(task) {
   actions.className = "task-actions";
   const toggle = actionButton("toggle", "Выполнена");
   toggle.setAttribute("aria-pressed", String(task.completed));
-  actions.append(toggle, actionButton("edit", "Редактировать"), actionButton("delete", "Удалить"));
+  actions.append(toggle, actionButton("edit", "Изменить"), actionButton("delete", "Удалить"));
 
   card.append(
     textElement("h3", "task-title", task.title),

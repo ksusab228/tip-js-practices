@@ -125,7 +125,7 @@ function setFormMode(id = null) {
   elements.cancelButton.hidden = !task;
   elements.formHeading.textContent = task ? "Редактирование задачи" : "Новая задача";
   elements.formMode.textContent = task ? "Режим редактирования задачи." : "Режим создания новой задачи.";
-  elements.submitButton.textContent = task ? "Сохранить" : "Добавить";
+  elements.submitButton.textContent = task ? "Сохранить изменения" : "Добавить задачу";
   if (task) {
     elements.idInput.value = task.id;
     elements.titleInput.value = task.title;
@@ -215,8 +215,8 @@ function handleTaskListClick(event) {
   }
 
   currentTasks = result.tasks;
-  elements.message.textContent = "";
-  renderApp();
+  if (action === "delete" && editingId === id) setFormMode();
+  persistCurrentTasks(action === "delete" ? "Задача удалена." : "Статус изменён.");
   restoreTaskFocus(id, action);
 }
 

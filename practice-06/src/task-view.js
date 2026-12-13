@@ -1,5 +1,3 @@
-import { getTaskStats } from "./task-service.js";
-
 const priorities = { low: "Низкий", medium: "Средний", high: "Высокий" };
 
 function textElement(tag, className, text) {
